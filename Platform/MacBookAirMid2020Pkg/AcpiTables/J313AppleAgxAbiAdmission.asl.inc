@@ -42,6 +42,10 @@ Device (AGX0)
             0x0000000000001000, ,, , AddressRangeMemory, TypeStatic)
         Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive)
         { 889 }
+#ifdef AGX_MAILBOX_IRQ
+        Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive)
+        { 887 }
+#endif
     })
     Name (LOCR, ResourceTemplate ()
     {
@@ -67,6 +71,10 @@ Device (AGX0)
             AGXLR_BYTES, ,, LRNG, AddressRangeMemory, TypeStatic)
         Interrupt (ResourceConsumer, Edge, ActiveHigh, Exclusive)
         { 889 }
+#ifdef AGX_MAILBOX_IRQ
+        Interrupt (ResourceConsumer, Level, ActiveHigh, Exclusive)
+        { 887 }
+#endif
     })
     Method (_CRS, 0, Serialized)
     {

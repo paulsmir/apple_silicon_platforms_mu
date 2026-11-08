@@ -46,14 +46,24 @@
   # Candidate-only synthetic-interrupt Full Graphics ABI admission profile.
   J313_AGX_ABI_ADMISSION_PROFILE            = FALSE
   J313_AGX_RESERVE_V2_PROFILE                = FALSE
+  # IRQ-completion step 1 (admission profile only): also list the ASC mailbox
+  # recv-not-empty line (guest 887, level) in the AGX device _CRS. Opt-in.
+  J313_AGX_MAILBOX_IRQ                       = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
 !if $(J313_AGX_RESERVE_V2_PROFILE) == TRUE
   *_*_*_CC_FLAGS = -D DISABLE_NEW_DEPRECATED_INTERFACES -D HAS_MEMCPY_INTRINSICS -DAGX_LOCAL_RESERVE_V2
+!if $(J313_AGX_MAILBOX_IRQ) == TRUE
+  *_*_*_ASLPP_FLAGS = -DAGX_LOCAL_RESERVE_V2 -DAGX_MAILBOX_IRQ
+!else
   *_*_*_ASLPP_FLAGS = -DAGX_LOCAL_RESERVE_V2
+!endif
 !else
   *_*_*_CC_FLAGS = -D DISABLE_NEW_DEPRECATED_INTERFACES -D HAS_MEMCPY_INTRINSICS
+!if $(J313_AGX_MAILBOX_IRQ) == TRUE
+  *_*_*_ASLPP_FLAGS = -DAGX_MAILBOX_IRQ
+!endif
 !endif
 
 [PcdsFixedAtBuild.common]
