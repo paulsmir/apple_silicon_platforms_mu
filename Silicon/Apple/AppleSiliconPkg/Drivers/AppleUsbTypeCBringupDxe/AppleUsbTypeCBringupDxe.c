@@ -163,8 +163,8 @@ STATIC EFI_STATUS Dwc3XhciCoreInit(IN DWC3_CONTROLLER *Controller)
 // This function actually brings up the DWC3 controller. The PHY is already set up by iBoot so we don't need
 // to deal with that here.
 //
-NON_DISCOVERABLE_DEVICE_INIT 
-EFIAPI 
+STATIC
+EFI_STATUS
 AppleUsbTypeCBringupDxeInitializeUsbController(IN UINTN Dwc3ControllerBaseReg)
 {
   EFI_STATUS Status;
@@ -179,7 +179,7 @@ AppleUsbTypeCBringupDxeInitializeUsbController(IN UINTN Dwc3ControllerBaseReg)
   Status = Dwc3XhciCoreInit(Dwc3Controller);
   if(EFI_ERROR(Status)) {
     DEBUG((DEBUG_ERROR, "AppleUsbTypeCBringupDxeInitializeUsbController: USB controller init failed, status %r\n", Status));
-    return (VOID *)EFI_DEVICE_ERROR;
+    return EFI_DEVICE_ERROR;
   }
 
   Dwc3AppleSetupCio(Dwc3ControllerBaseReg);
@@ -201,7 +201,7 @@ AppleUsbTypeCBringupDxeInitializeUsbController(IN UINTN Dwc3ControllerBaseReg)
   //
   Dwc3SetFladj(Dwc3Controller, GFLADJ_30MHZ_DEFAULT);
   Dwc3XhciSetBeatBurstLength(Dwc3Controller);
-  return (VOID*)Status;
+  return EFI_SUCCESS;
   
 }
 
@@ -255,13 +255,29 @@ AppleUsbTypeCBringupDxeBringupCallback(IN EFI_EVENT Event, IN VOID *Context)
     // Register the controller as a non-registerable XHCI DMA-coherent controller. (All DMA on Apple systems must be cache-coherent)
     // Note: if this doesn't end up working, change the DMA type to non-coherent as one of the first steps to try.
     //
-    Status = RegisterNonDiscoverableMmioDevice(NonDiscoverableDeviceTypeXhci, 
+    //
+    // The controller is initialized here, synchronously.  RegisterNonDiscoverableMmioDevice()
+    // takes an optional NON_DISCOVERABLE_DEVICE_INIT callback that NonDiscoverablePciDeviceDxe
+    // calls when the device is enabled; it is not a status.  Passing the init result cast to
+    // that pointer type made a failed init (EFI_DEVICE_ERROR) a jump to 0x8000000000000007.
+    // Only register a controller whose core init succeeded, and register no callback.
+    //
+    Status = AppleUsbTypeCBringupDxeInitializeUsbController(Dwc3ControllerBaseAddr);
+    if (EFI_ERROR(Status)) {
+      DEBUG((DEBUG_ERROR, "AppleUsbTypeCBringupDxeBringupCallback: DWC3_%d not registered: %r\n", Dwc3Index, Status));
+      continue;
+    }
+
+    Status = RegisterNonDiscoverableMmioDevice(NonDiscoverableDeviceTypeXhci,
              NonDiscoverableDeviceDmaTypeCoherent,
-             AppleUsbTypeCBringupDxeInitializeUsbController(Dwc3ControllerBaseAddr),
+             NULL,
              NULL,
              1,
              Dwc3ControllerBaseAddr,
              Dwc3ControllerRegSize);
+    if (EFI_ERROR(Status)) {
+      DEBUG((DEBUG_ERROR, "AppleUsbTypeCBringupDxeBringupCallback: DWC3_%d registration failed: %r\n", Dwc3Index, Status));
+    }
   }
   return;
 } 
