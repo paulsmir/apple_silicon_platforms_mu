@@ -6,8 +6,10 @@
 // m1n1's ECAM filter (hv_apcie_ecam.c) at guest IPA 0xBFE00000.  The memory window's
 // guest addresses equal the bridge's bus addresses; m1n1 stage 2 maps them onto the
 // APCIE CPU window, so no translation is declared here (_TRA = 0x0).
-// INTx: the root port (RP00) routes its device bus's INTA/INTB to GSIV 695 (m1n1 vSPI
-// fed by the APCIE port's level AIC line).  DMA (DART window) follows with G3c.
+// INTx: PCI1._PRT routes the root port's own INTA to GSIV 695 (m1n1 vSPI fed by the
+// APCIE port's level AIC line).
+// RP00._PRT routes bus 1 device 0 pins INTA/INTB (fn0 INTA, fn1 INTB, EXP2426)
+// to the same GSIV.  DMA (DART window) follows with G3c.
 DefinitionBlock ("J313WifiPci1Ssdt.aml", "SSDT", 2, "Apple", "J313WPC1", 0x00000001) {
     Scope (\_SB) {
         Device (PCI1) {
@@ -34,6 +36,13 @@ DefinitionBlock ("J313WifiPci1Ssdt.aml", "SSDT", 2, "Apple", "J313WPC1", 0x00000
                 Package () { 0x0000FFFF, 0, Zero, 695 }
             })
             Method (_STA) { Return (0x0F) }
+            Device (RP00) {
+                Name (_ADR, 0x00000000)
+                Name (_PRT, Package () {
+                    Package () { 0x0000FFFF, 0, Zero, 695 },
+                    Package () { 0x0000FFFF, 1, Zero, 695 }
+                })
+            }
         }
         Device (RES1) {
             Name (_HID, EISAID ("PNP0C02"))
