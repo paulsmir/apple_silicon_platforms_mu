@@ -45,6 +45,8 @@
   J313_ANS_DIRECT                = FALSE
   # Candidate-only synthetic-interrupt Full Graphics ABI admission profile.
   J313_AGX_ABI_ADMISSION_PROFILE            = FALSE
+  # Wireless PCI segment 1 (MCFG entry 1 + PCI1 SSDT); independent of other profiles.
+  J313_WIFI_PCIE                            = FALSE
   J313_AGX_RESERVE_V2_PROFILE                = FALSE
 
 [BuildOptions.common]
@@ -87,7 +89,11 @@
 !if $(J313_ANS_NATIVE_PROFILE) == TRUE
 !if $(J313_ANS_DIRECT) == TRUE
 !if $(J313_AGX_ABI_ADMISSION_PROFILE) == TRUE
+!if $(J313_WIFI_PCIE) == TRUE
+  MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectWifi.inf
+!else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirect.inf
+!endif
 !else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAnsDirect.inf
 !endif
