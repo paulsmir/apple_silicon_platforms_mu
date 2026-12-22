@@ -45,17 +45,28 @@
   J313_ANS_DIRECT                = FALSE
   # Candidate-only synthetic-interrupt Full Graphics ABI admission profile.
   J313_AGX_ABI_ADMISSION_PROFILE            = FALSE
-  # Wireless PCI segment 1 (MCFG entry 1 + PCI1 SSDT); independent of other profiles.
+  J313_KBD_BACKLIGHT                        = TRUE
+  # Wireless PCI segment 1 (MCFG entry 1 + PCI1/RP00 SSDT, G3b _PRT INTA/INTB); default off.
   J313_WIFI_PCIE                            = FALSE
   J313_AGX_RESERVE_V2_PROFILE                = FALSE
+  # IRQ-completion (admission profile only): also list the ASC mailbox
+  # recv-not-empty line (guest 887, level) in the AGX device _CRS (Mu 95263b97).
+  J313_AGX_MAILBOX_IRQ                       = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
 !if $(J313_AGX_RESERVE_V2_PROFILE) == TRUE
   *_*_*_CC_FLAGS = -D DISABLE_NEW_DEPRECATED_INTERFACES -D HAS_MEMCPY_INTRINSICS -DAGX_LOCAL_RESERVE_V2
+!if $(J313_AGX_MAILBOX_IRQ) == TRUE
+  *_*_*_ASLPP_FLAGS = -DAGX_LOCAL_RESERVE_V2 -DAGX_MAILBOX_IRQ
+!else
   *_*_*_ASLPP_FLAGS = -DAGX_LOCAL_RESERVE_V2
+!endif
 !else
   *_*_*_CC_FLAGS = -D DISABLE_NEW_DEPRECATED_INTERFACES -D HAS_MEMCPY_INTRINSICS
+!if $(J313_AGX_MAILBOX_IRQ) == TRUE
+  *_*_*_ASLPP_FLAGS = -DAGX_MAILBOX_IRQ
+!endif
 !endif
 
 [PcdsFixedAtBuild.common]
@@ -89,8 +100,12 @@
 !if $(J313_ANS_NATIVE_PROFILE) == TRUE
 !if $(J313_ANS_DIRECT) == TRUE
 !if $(J313_AGX_ABI_ADMISSION_PROFILE) == TRUE
+!if $(J313_KBD_BACKLIGHT) == TRUE
 !if $(J313_WIFI_PCIE) == TRUE
-  MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectWifi.inf
+  MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifi.inf
+!else
+  MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbd.inf
+!endif
 !else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirect.inf
 !endif

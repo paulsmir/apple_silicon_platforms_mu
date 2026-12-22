@@ -1,6 +1,5 @@
 ## @file
-#  GPU daily profile (AGX ABI admission SSDT) + ANS-DIRECT APPL0003 + wireless PCI segment 1
-#  (J313_WIFI_PCIE: MCFG with segment 1 and the PCI1 SSDT; DSDT unchanged).
+#  GPU daily profile (AGX ABI admission SSDT) + ANS-DIRECT APPL0003 (physical controller+mailbox).
 #
 #  AcpiPlatformDxe reads only the firmware file selected by
 #  PcdDeviceAcpiTableStorageFile.  This profile therefore keeps the same file
@@ -12,7 +11,7 @@
 
 [Defines]
   INF_VERSION                    = 0x00010005
-  BASE_NAME                      = DeviceAcpiTablesAgxAbiAdmissionAnsDirectWifi
+  BASE_NAME                      = DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifi
   FILE_GUID                      = 3ff4732c-9411-4e10-a10c-8b39df282e83
   MODULE_TYPE                    = USER_DEFINED
   VERSION_STRING                 = 1.0
@@ -20,7 +19,7 @@
 [Sources]
   DBG2.aslc
   MCFGWifi.aslc
-  DSDTAnsDirect.asl
+  DSDTAnsDirectKbd.asl
   J313AppleAgxAbiAdmissionSsdt.asl
   J313WifiPci1Ssdt.asl
 

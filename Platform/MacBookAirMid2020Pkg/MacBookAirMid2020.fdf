@@ -283,8 +283,12 @@ READ_LOCK_STATUS   = TRUE
 !if $(J313_ANS_NATIVE_PROFILE) == TRUE
 !if $(J313_ANS_DIRECT) == TRUE
 !if $(J313_AGX_ABI_ADMISSION_PROFILE) == TRUE
+!if $(J313_KBD_BACKLIGHT) == TRUE
 !if $(J313_WIFI_PCIE) == TRUE
-  INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectWifi.inf
+  INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifi.inf
+!else
+  INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbd.inf
+!endif
 !else
   INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirect.inf
 !endif
