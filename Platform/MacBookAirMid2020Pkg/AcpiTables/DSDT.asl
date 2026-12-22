@@ -45,6 +45,13 @@
         // sync; never duplicate these machine-specific values in this DSDT.
         Include ("J313AppleInput.asl.inc")
 
+#ifdef J313_KBD_BACKLIGHT_ACPI
+        // Generated from public_windows config/j313-kbd-backlight.json
+        // (tools/generate_kbd_backlight_contract.py): keyboard backlight PWM
+        // window, PMGR FPWM1 _PS0/_PS3/PSTA/PSTH, KCFG machine contract.
+        Include ("J313AppleKbdBacklight.asl.inc")
+#endif
+
         //
         // Cluster low power states. On T8101/T8103, there are only 2 clusters, the P and E core clusters,
         // so should be easier to track
