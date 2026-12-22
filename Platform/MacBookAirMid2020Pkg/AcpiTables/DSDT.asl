@@ -290,14 +290,14 @@
                 Device(CPU0) {
                     Name(_HID, "ACPI0007")
                     Name(_UID, 0)
-                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); unit = MHz.
+                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); performance = capacity scale (MHz x 714/1024, P cluster = reference); frequencies in MHz.
                     Name(_CPC, Package() {
                         23,          // NumEntries
                         3,           // Revision
-                        2064,        // Highest Performance
-                        2064,        // Nominal Performance
-                        600,         // Lowest Nonlinear Performance
-                        600,         // Lowest Performance
+                        1439,        // Highest Performance
+                        1439,        // Nominal Performance
+                        418,         // Lowest Nonlinear Performance
+                        418,         // Lowest Performance
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Guaranteed Performance Register
                         ResourceTemplate() { Register(SystemMemory, 32, 0, 0x300040000, 3) }, // Desired Performance Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Minimum Performance Register
@@ -312,7 +312,7 @@
                         0,           // Autonomous Selection Enable
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Autonomous Activity Window Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Energy Performance Preference Register
-                        2064,        // Reference Performance
+                        1439,        // Reference Performance
                         600,         // Lowest Frequency (MHz)
                         2064         // Nominal Frequency (MHz)
                     })
@@ -329,14 +329,14 @@
                 Device(CPU1) {
                     Name(_HID, "ACPI0007")
                     Name(_UID, 1)
-                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); unit = MHz.
+                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); performance = capacity scale (MHz x 714/1024, P cluster = reference); frequencies in MHz.
                     Name(_CPC, Package() {
                         23,          // NumEntries
                         3,           // Revision
-                        2064,        // Highest Performance
-                        2064,        // Nominal Performance
-                        600,         // Lowest Nonlinear Performance
-                        600,         // Lowest Performance
+                        1439,        // Highest Performance
+                        1439,        // Nominal Performance
+                        418,         // Lowest Nonlinear Performance
+                        418,         // Lowest Performance
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Guaranteed Performance Register
                         ResourceTemplate() { Register(SystemMemory, 32, 0, 0x300040040, 3) }, // Desired Performance Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Minimum Performance Register
@@ -351,7 +351,7 @@
                         0,           // Autonomous Selection Enable
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Autonomous Activity Window Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Energy Performance Preference Register
-                        2064,        // Reference Performance
+                        1439,        // Reference Performance
                         600,         // Lowest Frequency (MHz)
                         2064         // Nominal Frequency (MHz)
                     })
@@ -367,14 +367,14 @@
                 Device(CPU2) {
                     Name(_HID, "ACPI0007")
                     Name(_UID, 2)
-                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); unit = MHz.
+                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); performance = capacity scale (MHz x 714/1024, P cluster = reference); frequencies in MHz.
                     Name(_CPC, Package() {
                         23,          // NumEntries
                         3,           // Revision
-                        2064,        // Highest Performance
-                        2064,        // Nominal Performance
-                        600,         // Lowest Nonlinear Performance
-                        600,         // Lowest Performance
+                        1439,        // Highest Performance
+                        1439,        // Nominal Performance
+                        418,         // Lowest Nonlinear Performance
+                        418,         // Lowest Performance
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Guaranteed Performance Register
                         ResourceTemplate() { Register(SystemMemory, 32, 0, 0x300040080, 3) }, // Desired Performance Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Minimum Performance Register
@@ -389,7 +389,7 @@
                         0,           // Autonomous Selection Enable
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Autonomous Activity Window Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Energy Performance Preference Register
-                        2064,        // Reference Performance
+                        1439,        // Reference Performance
                         600,         // Lowest Frequency (MHz)
                         2064         // Nominal Frequency (MHz)
                     })
@@ -405,14 +405,14 @@
                 Device(CPU3) {
                     Name(_HID, "ACPI0007")
                     Name(_UID, 3)
-                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); unit = MHz.
+                    // ACPI CPPC (m1n1 hv_cppc.c: trapped page 0x300040000, counters 0x300044000); performance = capacity scale (MHz x 714/1024, P cluster = reference); frequencies in MHz.
                     Name(_CPC, Package() {
                         23,          // NumEntries
                         3,           // Revision
-                        2064,        // Highest Performance
-                        2064,        // Nominal Performance
-                        600,         // Lowest Nonlinear Performance
-                        600,         // Lowest Performance
+                        1439,        // Highest Performance
+                        1439,        // Nominal Performance
+                        418,         // Lowest Nonlinear Performance
+                        418,         // Lowest Performance
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Guaranteed Performance Register
                         ResourceTemplate() { Register(SystemMemory, 32, 0, 0x3000400C0, 3) }, // Desired Performance Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Minimum Performance Register
@@ -427,7 +427,7 @@
                         0,           // Autonomous Selection Enable
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Autonomous Activity Window Register
                         ResourceTemplate() { Register(SystemMemory, 0, 0, 0, 0) }, // Energy Performance Preference Register
-                        2064,        // Reference Performance
+                        1439,        // Reference Performance
                         600,         // Lowest Frequency (MHz)
                         2064         // Nominal Frequency (MHz)
                     })
