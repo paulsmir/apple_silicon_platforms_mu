@@ -52,6 +52,13 @@
         Include ("J313AppleKbdBacklight.asl.inc")
 #endif
 
+#ifdef J313_SMC_ACPI
+        // Generated from public_windows config/j313-smc.json
+        // (tools/generate_smc_contract.py): AppleSmc APPL0008, SMC mailbox RW + SRAM RO,
+        // no interrupt (v1 polled); docs/drivers/power/PWR1_DESIGN.md.
+        Include ("J313AppleSmc.asl.inc")
+#endif
+
         //
         // Cluster low power states. On T8101/T8103, there are only 2 clusters, the P and E core clusters,
         // so should be easier to track
