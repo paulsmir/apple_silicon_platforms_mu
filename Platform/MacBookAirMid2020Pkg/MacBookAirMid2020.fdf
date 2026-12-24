@@ -285,7 +285,12 @@ READ_LOCK_STATUS   = TRUE
 !if $(J313_AGX_ABI_ADMISSION_PROFILE) == TRUE
 !if $(J313_KBD_BACKLIGHT) == TRUE
 !if $(J313_WIFI_PCIE) == TRUE
+!if $(J313_WIFI_MAC_ACPI) == TRUE
+  INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifiMac.inf
+  INF AppleSiliconPkg/Drivers/AppleWirelessDataDxe/AppleWirelessDataDxe.inf
+!else
   INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifi.inf
+!endif
 !else
   INF RuleOverride=ACPITABLE MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbd.inf
 !endif

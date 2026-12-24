@@ -1,0 +1,41 @@
+## @file
+#  Publishes, at ReadyToBoot, the Wi-Fi data of this machine's ADT for RP00.WLAN of the
+#  wireless SSDT (OEM table id "J313WPC1"): local-mac-address (_DSD) and the transmit
+#  calibration (method WCAL, own SSDT "J313WCAL").  Built only with J313_WIFI_PCIE and
+#  J313_WIFI_MAC_ACPI.  Never prints either.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent OR MIT
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AppleWirelessDataDxe
+  FILE_GUID                      = 2b7c1f5e-4d1a-4f0e-9a83-6e5d3c1b7a17
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AppleWirelessDataDxeEntry
+
+[Sources]
+  AppleWirelessDataDxe.c
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AppleSiliconPkg/AppleSiliconPkg.dec
+
+[LibraryClasses]
+  BaseLib
+  BaseMemoryLib
+  DebugLib
+  MemoryAllocationLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+  AppleDTLib
+
+[Protocols]
+  gEfiAcpiTableProtocolGuid                     ## CONSUMES
+  gEfiAcpiSdtProtocolGuid                       ## CONSUMES
+
+[Depex]
+  gEfiAcpiTableProtocolGuid AND gEfiAcpiSdtProtocolGuid

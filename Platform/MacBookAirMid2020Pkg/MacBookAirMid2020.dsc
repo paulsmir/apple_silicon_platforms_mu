@@ -48,6 +48,9 @@
   J313_KBD_BACKLIGHT                        = TRUE
   # Wireless PCI segment 1 (MCFG entry 1 + PCI1/RP00 SSDT, G3b _PRT INTA/INTB); default off.
   J313_WIFI_PCIE                            = FALSE
+  # Requires J313_WIFI_PCIE: RP00.WLAN with the Wi-Fi address and calibration of this machine's
+  # ADT, filled at ReadyToBoot by AppleWirelessDataDxe; default off.
+  J313_WIFI_MAC_ACPI                        = FALSE
   J313_AGX_RESERVE_V2_PROFILE                = FALSE
   # IRQ-completion (admission profile only): also list the ASC mailbox
   # recv-not-empty line (guest 887, level) in the AGX device _CRS (Mu 95263b97).
@@ -102,7 +105,12 @@
 !if $(J313_AGX_ABI_ADMISSION_PROFILE) == TRUE
 !if $(J313_KBD_BACKLIGHT) == TRUE
 !if $(J313_WIFI_PCIE) == TRUE
+!if $(J313_WIFI_MAC_ACPI) == TRUE
+  MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifiMac.inf
+  AppleSiliconPkg/Drivers/AppleWirelessDataDxe/AppleWirelessDataDxe.inf
+!else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbdWifi.inf
+!endif
 !else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTablesAgxAbiAdmissionAnsDirectKbd.inf
 !endif
