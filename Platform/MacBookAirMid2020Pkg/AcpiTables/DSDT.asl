@@ -59,6 +59,13 @@
         Include ("J313AppleSmc.asl.inc")
 #endif
 
+#ifdef J313_AUDIO_ACPI
+        // Generated from public_windows config/j313-audio.json
+        // (tools/generate_audio_contract.py): AppleAudio APPL0006, MCA/ADMAC/
+        // NCO/codec-I2C/DART MMIO, ADMAC + codec-I2C vINTIDs 963/964, AMID machine id.
+        Include ("J313AppleAudio.asl.inc")
+#endif
+
         //
         // Cluster low power states. On T8101/T8103, there are only 2 clusters, the P and E core clusters,
         // so should be easier to track

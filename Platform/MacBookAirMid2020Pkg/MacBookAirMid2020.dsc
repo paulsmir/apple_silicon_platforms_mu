@@ -55,6 +55,9 @@
   # IRQ-completion (admission profile only): also list the ASC mailbox
   # recv-not-empty line (guest 887, level) in the AGX device _CRS (Mu 95263b97).
   J313_AGX_MAILBOX_IRQ                       = FALSE
+  # AppleAudio APPL0006 (MCA/ADMAC/NCO/codec I2C/DART, GSIV 963/964) in the DSDT. Opt-in: needs an
+  # m1n1 built with APPLE_AUDIO_PLATFORM=1, which powers the blocks and routes both interrupts.
+  J313_AUDIO_ACPI                            = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
@@ -70,6 +73,10 @@
 !if $(J313_AGX_MAILBOX_IRQ) == TRUE
   *_*_*_ASLPP_FLAGS = -DAGX_MAILBOX_IRQ
 !endif
+!endif
+!if $(J313_AUDIO_ACPI) == TRUE
+  # appended to the ASLPP_FLAGS above
+  *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_ACPI
 !endif
 
 [PcdsFixedAtBuild.common]
