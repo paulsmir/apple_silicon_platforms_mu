@@ -65,6 +65,9 @@
   # The same device with the left amplifier bus and the SDZ guard page of m1n1 (speakers). Only with
   # J313_AUDIO_ACPI and an m1n1 with APPLE_AUDIO_SDZ_GUARD_PAGE; Windows maps both ranges.
   J313_AUDIO_SPEAKER_ACPI                    = FALSE
+  # Only with J313_AUDIO_ACPI: _STA of the audio device reads the PMGR power words of its blocks and hides the
+  # device unless m1n1 has powered them, so one Mu image serves an m1n1 with and without the audio platform.
+  J313_AUDIO_STA_GUARD                       = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
@@ -91,6 +94,9 @@
 !endif
 !if $(J313_AUDIO_SPEAKER_ACPI) == TRUE
   *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_SPEAKER_ACPI
+!endif
+!if $(J313_AUDIO_STA_GUARD) == TRUE
+  *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_STA_GUARD
 !endif
 
 [PcdsFixedAtBuild.common]
