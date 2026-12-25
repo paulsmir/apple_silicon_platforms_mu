@@ -62,6 +62,9 @@
   # AppleAudio APPL0006 (MCA/ADMAC/NCO/codec I2C/DART, GSIV 963/964) in the DSDT. Opt-in: needs an
   # m1n1 built with APPLE_AUDIO_PLATFORM=1, which powers the blocks and routes both interrupts.
   J313_AUDIO_ACPI                            = FALSE
+  # The same device with the left amplifier bus and the SDZ guard page of m1n1 (speakers). Only with
+  # J313_AUDIO_ACPI and an m1n1 with APPLE_AUDIO_SDZ_GUARD_PAGE; Windows maps both ranges.
+  J313_AUDIO_SPEAKER_ACPI                    = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
@@ -85,6 +88,9 @@
 !if $(J313_AUDIO_ACPI) == TRUE
   # appended to the ASLPP_FLAGS above
   *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_ACPI
+!endif
+!if $(J313_AUDIO_SPEAKER_ACPI) == TRUE
+  *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_SPEAKER_ACPI
 !endif
 
 [PcdsFixedAtBuild.common]
