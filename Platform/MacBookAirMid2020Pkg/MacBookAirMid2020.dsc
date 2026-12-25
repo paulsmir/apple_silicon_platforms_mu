@@ -55,6 +55,10 @@
   # IRQ-completion (admission profile only): also list the ASC mailbox
   # recv-not-empty line (guest 887, level) in the AGX device _CRS (Mu 95263b97).
   J313_AGX_MAILBOX_IRQ                       = FALSE
+  # TBX-S1p-b (admission profile only): the external display pages
+  # (0x300030000, 64 KiB) in the AGX device _CRS, and only on a boot where
+  # m1n1 advertises them. Opt-in; needs a GPU driver that takes the range.
+  J313_AGX_DISPLAY_INSTANCES                 = FALSE
   # AppleAudio APPL0006 (MCA/ADMAC/NCO/codec I2C/DART, GSIV 963/964) in the DSDT. Opt-in: needs an
   # m1n1 built with APPLE_AUDIO_PLATFORM=1, which powers the blocks and routes both interrupts.
   J313_AUDIO_ACPI                            = FALSE
@@ -73,6 +77,10 @@
 !if $(J313_AGX_MAILBOX_IRQ) == TRUE
   *_*_*_ASLPP_FLAGS = -DAGX_MAILBOX_IRQ
 !endif
+!endif
+!if $(J313_AGX_DISPLAY_INSTANCES) == TRUE
+  # appended to the ASLPP_FLAGS above
+  *_*_*_ASLPP_FLAGS = -DAGX_DISPLAY_INSTANCES
 !endif
 !if $(J313_AUDIO_ACPI) == TRUE
   # appended to the ASLPP_FLAGS above

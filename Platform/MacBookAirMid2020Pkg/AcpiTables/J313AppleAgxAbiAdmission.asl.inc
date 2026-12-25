@@ -22,6 +22,30 @@ Device (AGX0)
     { LMAG, 32, LVER, 32, LVAL, 32,
       Offset (0x10), LIPL, 32, LIPH, 32, LHPL, 32, LHPH, 32,
       LBYL, 32, LBYH, 32 }
+#ifdef AGX_DISPLAY_INSTANCES
+    // TBX-S1p-b: the panel scan-out block of m1n1's broker page: magic,
+    // ABI version, capabilities (bits 19:16 = displays, panel included).
+    OperationRegion (DREG, SystemMemory, 0x0000000300000400, 0x0C)
+    Field (DREG, DWordAcc, NoLock, Preserve)
+    { DMAG, 32, DVER, 32, DCAP, 32 }
+    Name (DISR, ResourceTemplate ()
+    {
+        QWordMemory (ResourceConsumer, PosDecode, MinFixed, MaxFixed,
+            NonCacheable, ReadWrite, 0x0,
+            0x0000000300030000, 0x000000030003FFFF, 0x0,
+            0x0000000000010000, ,, , AddressRangeMemory, TypeStatic)
+    })
+    // The external display pages exist only when m1n1 counts more than the
+    // panel; without them the resources are today's, byte for byte.
+    Method (ADIS, 1, Serialized)
+    {
+        If ((DMAG == 0x53584741) && (And (ShiftRight (DCAP, 0x10), 0x0F) >= 0x02))
+        {
+            Return (ConcatenateResTemplate (Arg0, DISR))
+        }
+        Return (Arg0)
+    }
+#endif
     Name (BAS0, ResourceTemplate ()
     {
         QWordMemory (ResourceConsumer, PosDecode, MinFixed, MaxFixed,
@@ -98,9 +122,17 @@ Device (AGX0)
             Store (Local0, MMIN)
             Store (Subtract (Add (Local0, LBYL), One), MMAX)
             Store (LBYL, MLEN)
+#ifdef AGX_DISPLAY_INSTANCES
+            Return (ADIS (LOCR))
+#else
             Return (LOCR)
+#endif
         }
+#ifdef AGX_DISPLAY_INSTANCES
+        Return (ADIS (BAS0))
+#else
         Return (BAS0)
+#endif
     }
     Name (_DSD, Package ()
     {
