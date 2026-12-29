@@ -55,6 +55,9 @@
   # IRQ-completion (admission profile only): also list the ASC mailbox
   # recv-not-empty line (guest 887, level) in the AGX device _CRS (Mu 95263b97).
   J313_AGX_MAILBOX_IRQ                       = FALSE
+  # External monitor: USB-C port and display pipe owned by Windows, as named by the owner mark of
+  # an m1n1 built for it. Without the mark nothing is published. Opt-in.
+  J313_EXT_DISPLAY                           = FALSE
   # TBX-S1p-b (admission profile only): the external display pages
   # (0x300030000, 64 KiB) in the AGX device _CRS, and only on a boot where
   # m1n1 advertises them. Opt-in; needs a GPU driver that takes the range.
@@ -68,9 +71,6 @@
   # Only with J313_AUDIO_ACPI: _STA of the audio device reads the PMGR power words of its blocks and hides the
   # device unless m1n1 has powered them, so one Mu image serves an m1n1 with and without the audio platform.
   J313_AUDIO_STA_GUARD                       = FALSE
-  # External monitor: USB-C port and display pipe owned by Windows, as named by the owner mark of
-  # an m1n1 built for it. Without the mark nothing is published. Opt-in.
-  J313_EXT_DISPLAY                           = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
@@ -87,6 +87,12 @@
   *_*_*_ASLPP_FLAGS = -DAGX_MAILBOX_IRQ
 !endif
 !endif
+!if $(J313_EXT_DISPLAY) == TRUE
+!if $(J313_AGX_DISPLAY_INSTANCES) == TRUE
+!error "J313_EXT_DISPLAY and J313_AGX_DISPLAY_INSTANCES are two owners of one pipe"
+!endif
+  *_*_*_ASLPP_FLAGS = -DJ313_EXT_DISPLAY_ACPI
+!endif
 !if $(J313_AGX_DISPLAY_INSTANCES) == TRUE
   # appended to the ASLPP_FLAGS above
   *_*_*_ASLPP_FLAGS = -DAGX_DISPLAY_INSTANCES
@@ -100,12 +106,6 @@
 !endif
 !if $(J313_AUDIO_STA_GUARD) == TRUE
   *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_STA_GUARD
-!endif
-!if $(J313_EXT_DISPLAY) == TRUE
-!if $(J313_AGX_DISPLAY_INSTANCES) == TRUE
-!error "J313_EXT_DISPLAY and J313_AGX_DISPLAY_INSTANCES are two owners of one pipe"
-!endif
-  *_*_*_ASLPP_FLAGS = -DJ313_EXT_DISPLAY_ACPI
 !endif
 
 [PcdsFixedAtBuild.common]
