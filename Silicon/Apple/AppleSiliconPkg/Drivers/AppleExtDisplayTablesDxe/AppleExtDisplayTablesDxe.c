@@ -2,8 +2,8 @@
   Installs the tables for the USB-C ports and display pipes that Windows owns.
 
   The hypervisor's owner mark (EXT_MARK_OFFSET in the emulated UART page) says which these
-  are; without it nothing is installed.  Either all tables are installed or only the one with
-  the mark itself: then Windows sees neither the port nor the pipe, and the panel and all other
+  are; without it nothing is installed.  If a pipe is not as expected, its tables are left out
+  and the port keeps its own; if the port is not, nothing is installed.  The panel and all other
   devices work as always.  The byte work is shared, host-tested code (ExtTables/).
 
   SPDX-License-Identifier: BSD-2-Clause-Patent OR MIT
@@ -123,5 +123,9 @@ AppleExtDisplayTablesDxeEntry (
 {
   EFI_EVENT  Event;
 
+  //
+  // The order among the ReadyToBoot callbacks does not matter: this one uses nothing that
+  // another one makes, and the operating system's loader reads the tables after all of them.
+  //
   return EfiCreateEventReadyToBootEx (TPL_CALLBACK, ExtDisplayOnReadyToBoot, NULL, &Event);
 }
