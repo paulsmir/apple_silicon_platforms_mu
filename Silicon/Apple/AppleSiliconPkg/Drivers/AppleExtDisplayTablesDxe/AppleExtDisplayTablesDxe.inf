@@ -1,0 +1,52 @@
+## @file
+#  Tables for the USB-C ports and display pipes that Windows owns: APPT, APDP and the SSDT
+#  "EXTNAMES", built at ReadyToBoot from this machine's ADT.  Without the owner mark of the
+#  hypervisor it installs nothing.  Built only with J313_EXT_DISPLAY.
+#
+#  ExtTables/ is a copy: public_windows drivers/apple-extdisplay/firmware, host-tested there.
+#
+#  SPDX-License-Identifier: BSD-2-Clause-Patent OR MIT
+##
+
+[Defines]
+  INF_VERSION                    = 0x00010005
+  BASE_NAME                      = AppleExtDisplayTablesDxe
+  FILE_GUID                      = 6d0c3f42-91a7-4b5e-8f26-3a7e51d9c804
+  MODULE_TYPE                    = DXE_DRIVER
+  VERSION_STRING                 = 1.0
+  ENTRY_POINT                    = AppleExtDisplayTablesDxeEntry
+
+[Sources]
+  AppleExtDisplayTablesDxe.c
+  ExtTables/ext_tables.c
+  ExtTables/ext_tables.h
+  ExtTables/ext_publish.c
+  ExtTables/ext_publish.h
+
+[Packages]
+  MdePkg/MdePkg.dec
+  MdeModulePkg/MdeModulePkg.dec
+  AppleSiliconPkg/AppleSiliconPkg.dec
+
+[LibraryClasses]
+  BaseMemoryLib
+  DebugLib
+  IoLib
+  MemoryAllocationLib
+  PcdLib
+  UefiBootServicesTableLib
+  UefiDriverEntryPoint
+  UefiLib
+
+[FixedPcd]
+  gAppleSiliconPkgTokenSpaceGuid.PcdAdtPointer
+  gAppleSiliconPkgTokenSpaceGuid.PcdAppleUartBase
+  gAppleSiliconPkgTokenSpaceGuid.PcdLowMemoryWindowBase
+  gAppleSiliconPkgTokenSpaceGuid.PcdLowMemoryWindowSize
+  gAppleSiliconPkgTokenSpaceGuid.PcdLowMemoryWindowBackingBase
+
+[Protocols]
+  gEfiAcpiTableProtocolGuid                     ## CONSUMES
+
+[Depex]
+  gEfiAcpiTableProtocolGuid

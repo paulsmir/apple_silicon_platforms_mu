@@ -191,6 +191,11 @@
         // Windows can bind the inbox USBXHCI driver directly to the standard xHCI
         // register window. AIC 857 is usb-drd1's level-high interrupt on T8103.
         //
+#ifdef J313_EXT_DISPLAY_ACPI
+        // USB-C ports that Windows owns, and XTPO (port).
+        Include ("ExtPorts.asl.inc")
+#endif
+
         Device(XHC1) {
             // This DWC3 has no standard xHCI debug capability.  PNP0D10 selects the
             // DebuggerSafe install path and, with KD active, Windows preserves a
@@ -210,7 +215,12 @@
                 )
                 Interrupt(ResourceConsumer, Level, ActiveHigh, Exclusive) { 857 }
             })
+#ifdef J313_EXT_DISPLAY_ACPI
+            // Windows owns the port: m1n1 has not set up its DARTs, and USB1 has these registers.
+            Method(_STA) { If (XTPO (One)) { Return(Zero) } Return(0xF) }
+#else
             Method(_STA) { Return(0xF) }
+#endif
         }
 
         //

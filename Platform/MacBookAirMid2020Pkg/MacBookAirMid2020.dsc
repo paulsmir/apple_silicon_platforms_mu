@@ -68,6 +68,9 @@
   # Only with J313_AUDIO_ACPI: _STA of the audio device reads the PMGR power words of its blocks and hides the
   # device unless m1n1 has powered them, so one Mu image serves an m1n1 with and without the audio platform.
   J313_AUDIO_STA_GUARD                       = FALSE
+  # External monitor: USB-C port and display pipe owned by Windows, as named by the owner mark of
+  # an m1n1 built for it. Without the mark nothing is published. Opt-in.
+  J313_EXT_DISPLAY                           = FALSE
 
 [BuildOptions.common]
   GCC:*_*_AARCH64_CC_FLAGS = -DSILICON_PLATFORM=8103
@@ -97,6 +100,12 @@
 !endif
 !if $(J313_AUDIO_STA_GUARD) == TRUE
   *_*_*_ASLPP_FLAGS = -DJ313_AUDIO_STA_GUARD
+!endif
+!if $(J313_EXT_DISPLAY) == TRUE
+!if $(J313_AGX_DISPLAY_INSTANCES) == TRUE
+!error "J313_EXT_DISPLAY and J313_AGX_DISPLAY_INSTANCES are two owners of one pipe"
+!endif
+  *_*_*_ASLPP_FLAGS = -DJ313_EXT_DISPLAY_ACPI
 !endif
 
 [PcdsFixedAtBuild.common]
@@ -157,6 +166,9 @@
 !else
   MacBookAirMid2020Pkg/AcpiTables/DeviceAcpiTables.inf
 !endif # J313_AGX_ABI_ADMISSION_PROFILE / J313_AGX_G2_PROFILE
+!if $(J313_EXT_DISPLAY) == TRUE
+  AppleSiliconPkg/Drivers/AppleExtDisplayTablesDxe/AppleExtDisplayTablesDxe.inf
+!endif
 
   # Built as a standalone application, deliberately NOT packaged into the FV: it is copied
   # onto the embedded RAMDisk instead. Running it exercises LoadImage/StartImage from a FAT

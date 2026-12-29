@@ -46,6 +46,10 @@ Device (AGX0)
         Return (Arg0)
     }
 #endif
+#ifdef J313_EXT_DISPLAY_ACPI
+    // XADD (resources) and DRST (pipe) for the external display pipes that Windows owns.
+    Include ("ExtPipes.asl.inc")
+#endif
     Name (BAS0, ResourceTemplate ()
     {
         QWordMemory (ResourceConsumer, PosDecode, MinFixed, MaxFixed,
@@ -122,13 +126,17 @@ Device (AGX0)
             Store (Local0, MMIN)
             Store (Subtract (Add (Local0, LBYL), One), MMAX)
             Store (LBYL, MLEN)
-#ifdef AGX_DISPLAY_INSTANCES
+#ifdef J313_EXT_DISPLAY_ACPI
+            Return (XADD (LOCR))
+#elif defined (AGX_DISPLAY_INSTANCES)
             Return (ADIS (LOCR))
 #else
             Return (LOCR)
 #endif
         }
-#ifdef AGX_DISPLAY_INSTANCES
+#ifdef J313_EXT_DISPLAY_ACPI
+        Return (XADD (BAS0))
+#elif defined (AGX_DISPLAY_INSTANCES)
         Return (ADIS (BAS0))
 #else
         Return (BAS0)
